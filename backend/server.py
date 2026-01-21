@@ -133,15 +133,20 @@ async def generate_study_plan(request: StudyPlanRequest):
         if not subjects:
             raise HTTPException(status_code=400, detail="No subjects provided")
         
-        # Calculate priority weights
+        # Calculate priority weights (don't modify the original objects)
+        subjects_with_weights = []
         for subject in subjects:
-            subject.weight = subject.priority + subject.difficulty
+            weight = subject.priority + subject.difficulty
+            subjects_with_weights.append({
+                'subject': subject,
+                'weight': weight
+            })
         
         # Sort by weight (higher = more time needed)
-        subjects_sorted = sorted(subjects, key=lambda x: x.weight, reverse=True)
+        subjects_sorted = sorted(subjects_with_weights, key=lambda x: x['weight'], reverse=True)
         
         # Total weight
-        total_weight = sum(s.weight for s in subjects)
+        total_weight = sum(s['weight'] for s in subjects_sorted)
         
         # Weekly hours available (7 days)
         weekly_hours = daily_hours * 7
