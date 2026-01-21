@@ -152,8 +152,8 @@ async def generate_study_plan(request: StudyPlanRequest):
         weekly_hours = daily_hours * 7
         
         # Allocate hours proportionally
-        for subject in subjects_sorted:
-            subject.allocated_hours = (subject.weight / total_weight) * weekly_hours
+        for subject_data in subjects_sorted:
+            subject_data['allocated_hours'] = (subject_data['weight'] / total_weight) * weekly_hours
         
         # Generate weekly schedule
         days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -167,9 +167,10 @@ async def generate_study_plan(request: StudyPlanRequest):
             hours_for_day = daily_hours
             
             # Distribute subjects across the day
-            for subject in subjects_sorted:
+            for subject_data in subjects_sorted:
+                subject = subject_data['subject']
                 # Calculate hours for this subject today
-                hours_per_day = subject.allocated_hours / 7
+                hours_per_day = subject_data['allocated_hours'] / 7
                 
                 if hours_per_day > 0.5:  # Only add if >= 30 minutes
                     duration = min(hours_per_day, hours_for_day)
