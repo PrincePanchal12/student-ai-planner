@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/student-ai-planner/static/css/main.2deb6f07.css",
+    "main.js": "/student-ai-planner/static/js/main.31ec2269.js",
+    "index.html": "/student-ai-planner/index.html",
+    "main.2deb6f07.css.map": "/student-ai-planner/static/css/main.2deb6f07.css.map",
+    "main.31ec2269.js.map": "/student-ai-planner/static/js/main.31ec2269.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.2deb6f07.css",
+    "static/js/main.31ec2269.js"
+  ]
+}
